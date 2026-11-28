@@ -55,9 +55,21 @@
   {
    "id": "mystic-crystal",
    "name": "Mystic Crystal"
+  },
+  {
+   "id": "gen-3-evolved",
+   "name": "Generation 3 Evolved"
   }
  ],
  "entries": [
+  {
+   "date": "2026-11-28",
+   "hacks": [
+    "gen-3-evolved"
+   ],
+   "title": "Added Generation 3 Evolved",
+   "details": "Includes all normal pages, plus a fully explorable atlas of all available areas."
+  },
   {
    "date": "2026-11-26",
    "hacks": [

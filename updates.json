@@ -65,6 +65,14 @@
   {
    "date": "2026-11-28",
    "hacks": [
+    "aesthetic-red"
+   ],
+   "title": "Added atlas; various small fixes",
+   "details": "Added an interactive atlas of Kanto and Sevii, and added badge count picker for gym leaders. Fixed Pokémon Tower floors, Lost Cave room names and Power Plant static encounters."
+  },
+  {
+   "date": "2026-11-28",
+   "hacks": [
     "gen-3-evolved"
    ],
    "title": "Added Generation 3 Evolved",

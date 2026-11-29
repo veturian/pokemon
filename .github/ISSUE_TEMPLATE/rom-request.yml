@@ -1,0 +1,38 @@
+name: Request a guide
+description: Ask for a new ROM hack to get a Pokédex & encounters guide.
+title: "[Guide request]: "
+labels: ["guide request"]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Thanks for the suggestion! Please don't attach ROM or patch files. Just link the hack's page.
+  - type: input
+    id: hack-name
+    attributes:
+      label: Hack name
+      placeholder: e.g. Pokémon Crestfall
+    validations:
+      required: true
+  - type: input
+    id: link
+    attributes:
+      label: Link to the hack
+      description: HackDex or PokéCommunity page
+      placeholder: https://
+    validations:
+      required: true
+  - type: textarea
+    id: notes
+    attributes:
+      label: Anything else?
+      description: Why you'd like it, version you're playing, etc.
+    validations:
+      required: false
+  - type: checkboxes
+    id: dupe-check
+    attributes:
+      label: Before submitting
+      options:
+        - label: I checked the existing requests and this hack isn't already listed.
+          required: true

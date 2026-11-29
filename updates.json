@@ -59,9 +59,21 @@
   {
    "id": "gen-3-evolved",
    "name": "Generation 3 Evolved"
+  },
+  {
+   "id": "lazarus",
+   "name": "Lazarus"
   }
  ],
  "entries": [
+  {
+   "date": "2026-11-29",
+   "hacks": [
+    "lazarus"
+   ],
+   "title": "Added Lazarus Documentation",
+   "details": "Includes full dex, wild encounters, items, info tab, and a fully interactive atlas!"
+  },
   {
    "date": "2026-11-29",
    "hacks": [

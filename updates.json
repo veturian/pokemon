@@ -64,6 +64,13 @@
  "entries": [
   {
    "date": "2026-11-28",
+   "hacks": [],
+   "title": "Major aesthetic overhaul",
+   "site": true,
+   "details": "Overhauled the look and feel of the entire site, including rebranding as ROMDocs. :)"
+  },
+  {
+   "date": "2026-11-28",
    "hacks": [
     "aesthetic-red"
    ],

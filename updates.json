@@ -67,6 +67,14 @@
  ],
  "entries": [
   {
+   "date": "2026-11-30",
+   "hacks": [
+    "gen-3-evolved"
+   ],
+   "title": "Corrected Porygon & Gen 4+ BST diffs",
+   "details": "Correct misaligned Porygon stat changes and added BST changes for all Gen 4+ mons."
+  },
+  {
    "date": "2026-11-29",
    "hacks": [
     "lazarus"

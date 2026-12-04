@@ -67,6 +67,14 @@
  ],
  "entries": [
   {
+   "date": "2026-12-03",
+   "hacks": [
+    "silver-mirror"
+   ],
+   "title": "Added interactive Atlas",
+   "details": "Added fully interactive atlas of both Kanto and Johto, includes items, trainers, and all maps/caves/etc."
+  },
+  {
    "date": "2026-11-30",
    "hacks": [],
    "title": "ROMDocs is now installable",

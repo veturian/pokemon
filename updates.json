@@ -63,9 +63,20 @@
   {
    "id": "lazarus",
    "name": "Lazarus"
+  },
+  {
+   "id": "gold",
+   "name": "gold."
   }
  ],
  "entries": [
+  {
+   "date": "2026-12-05",
+   "hacks": [
+    "gold"
+   ],
+   "title": "Added Pokemon gold. v2.0.2"
+  },
   {
    "date": "2026-12-05",
    "hacks": [],

@@ -73,6 +73,13 @@
   {
    "date": "2026-12-05",
    "hacks": [
+    "crystal-inheritance"
+   ],
+   "title": "Updated to v1.2"
+  },
+  {
+   "date": "2026-12-05",
+   "hacks": [
     "gen-3-evolved"
    ],
    "title": "Updated to v1.1.2"

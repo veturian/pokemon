@@ -67,6 +67,13 @@
  ],
  "entries": [
   {
+   "date": "2026-12-05",
+   "hacks": [
+    "gen-3-evolved"
+   ],
+   "title": "Updated for v1.1.0"
+  },
+  {
    "date": "2026-12-03",
    "hacks": [
     "silver-mirror"

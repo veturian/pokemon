@@ -68,6 +68,13 @@
  "entries": [
   {
    "date": "2026-12-05",
+   "hacks": [],
+   "title": "Added \"recently updated\" sort",
+   "site": true,
+   "details": "The homepage now lists the most recently updated guides first by default. Pinned guides still stay at the top."
+  },
+  {
+   "date": "2026-12-05",
    "hacks": [
     "gen-3-evolved"
    ],

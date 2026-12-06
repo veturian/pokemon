@@ -71,6 +71,14 @@
  ],
  "entries": [
   {
+   "date": "2026-12-06",
+   "hacks": [
+    "gen-3-evolved"
+   ],
+   "title": "Updated for v1.1.3",
+   "details": "v1.1.3\nExpanded Randomizer mode options, allowing separate switches for wild and static/gift Pokémon.\nExpanded Randomizer mode options, allowing varying levels of randomness.\nStreamlined PC menus and compressed all functions into one mode.\nAdded Weather Ball to the Weather Institute Move Tutor.\nNew Move: Rock Punch.\nIncreased levels of trainers near the end of Kanto's story.\nFixed a bug involving flying away from Cycling Road.\nFixed a bug involving overworld weather visuals leaking into UI.\nFixed a bug involving Shadow Lugia's PC icon colors."
+  },
+  {
    "date": "2026-12-05",
    "hacks": [
     "crystal-inheritance"

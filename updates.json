@@ -77,6 +77,14 @@
   {
    "date": "2026-12-06",
    "hacks": [
+    "riverteal"
+   ],
+   "title": "Updated for v2026-12-07",
+   "details": "Added the Battle Frontier, Route 325 and Underfall Cave to the Atlas, plus a Pickup table, Shiny filter and updated Shiny palettes, and refreshed the Info tab with new features, shops and services."
+  },
+  {
+   "date": "2026-12-06",
+   "hacks": [
     "crystal-advance-redux"
    ],
    "title": "Added Crystal Advance Redux",

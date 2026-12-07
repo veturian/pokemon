@@ -67,9 +67,21 @@
   {
    "id": "gold",
    "name": "gold."
+  },
+  {
+   "id": "crystal-advance-redux",
+   "name": "Crystal Advance Redux"
   }
  ],
  "entries": [
+  {
+   "date": "2026-12-06",
+   "hacks": [
+    "crystal-advance-redux"
+   ],
+   "title": "Added Crystal Advance Redux",
+   "details": "v3-12-26"
+  },
   {
    "date": "2026-12-06",
    "hacks": [

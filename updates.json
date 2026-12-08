@@ -77,6 +77,14 @@
   {
    "date": "2026-12-07",
    "hacks": [
+    "crystal-advance-redux"
+   ],
+   "title": "updated for v7-12-26",
+   "details": "Minor move and ability changes"
+  },
+  {
+   "date": "2026-12-07",
+   "hacks": [
     "gen-3-evolved"
    ],
    "title": "Updates to Legendaries & Roamers",

@@ -75,6 +75,14 @@
  ],
  "entries": [
   {
+   "date": "2026-12-07",
+   "hacks": [
+    "gen-3-evolved"
+   ],
+   "title": "Updates to Legendaries & Roamers",
+   "details": "Moved all roaming Pokémon into the Roaming Pokémon section, split by region with their own Roaming label and filter. Added what you need to do first before each roamer and several legendaries appear."
+  },
+  {
    "date": "2026-12-06",
    "hacks": [
     "riverteal"

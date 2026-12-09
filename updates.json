@@ -75,6 +75,14 @@
  ],
  "entries": [
   {
+   "date": "2026-12-08",
+   "hacks": [
+    "riverteal"
+   ],
+   "title": "small visual update",
+   "details": "Two photos were inadvertently in the wrong place; swapped."
+  },
+  {
    "date": "2026-12-07",
    "hacks": [
     "crystal-advance-redux"

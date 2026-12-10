@@ -75,6 +75,14 @@
  ],
  "entries": [
   {
+   "date": "2026-12-09",
+   "hacks": [
+    "gen-3-evolved"
+   ],
+   "title": "updated for v1.1.6",
+   "details": "Corrected move tutor list visibility; added new key item."
+  },
+  {
    "date": "2026-12-08",
    "hacks": [
     "gen-3-evolved"

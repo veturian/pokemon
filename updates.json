@@ -80,6 +80,13 @@
  "entries": [
   {
    "date": "2026-12-10",
+   "hacks": [],
+   "title": "Major visual overhaul",
+   "site": true,
+   "details": "Hacks are now game boxes you can flip for details, with a refreshed header and new region and dex size filters."
+  },
+  {
+   "date": "2026-12-10",
    "hacks": [
     "journey"
    ],

@@ -79,6 +79,13 @@
  ],
  "entries": [
   {
+   "date": "2026-12-12",
+   "hacks": [
+    "gen-3-evolved"
+   ],
+   "title": "reformatted and added prev/next buttons"
+  },
+  {
    "date": "2026-12-10",
    "hacks": [],
    "title": "Major visual overhaul",

@@ -201,6 +201,13 @@ mark{background:#ffe066;color:#000;border-radius:3px;padding:0 1px;box-shadow:0 
 .fbtn i{font-style:normal;background:var(--acc);color:var(--bg);border-radius:999px;font-size:.72rem;padding:0 .5rem;line-height:1.35}
 .tags{display:flex;flex-wrap:wrap;gap:.4rem;margin-top:8px}
 .tags:empty{display:none}
+#msug{position:relative;height:0}
+#msugbox{position:absolute;top:4px;z-index:30;background:var(--card);border:1px solid var(--ctl);border-radius:10px;box-shadow:0 8px 24px rgba(0,0,0,.28);overflow:hidden}
+#msugbox[hidden]{display:none}
+#msugbox button{display:flex;align-items:center;gap:.5rem;width:100%;padding:.55rem .75rem;border:0;background:none;color:var(--ink);font:inherit;font-size:.95rem;text-align:left;cursor:pointer}
+#msugbox button+button{border-top:1px solid var(--ctl)}
+#msugbox button:hover,#msugbox button.on{background:var(--hover)}
+#msugbox small{margin-left:auto;color:var(--muted);white-space:nowrap}
 .tagc{display:inline-flex;align-items:center;gap:.35rem;border-radius:999px;padding:.1rem .25rem .1rem .65rem;font-size:.78rem;font-weight:700;border:1px solid var(--sep);color:var(--ink);background:var(--hover)}
 .tagc .ty{width:1rem;height:1rem;margin:0}
 .tagc button{border:0;background:var(--hair);color:inherit;border-radius:50%;width:1.2rem;height:1.2rem;font-size:.8rem;line-height:1;cursor:pointer;padding:0}
@@ -582,6 +589,74 @@ header.top .left{flex:1;min-width:0}
 #dex .chainwrap.stk1 .tn.br>.kids{grid-template-columns:minmax(0,1fr)}
 #dex .chainwrap.stk1 .enode,#dex .chainwrap.stk1 .arrow{max-width:100%;min-width:0;overflow-wrap:anywhere}
 </style>
+<style id="rd-tidy">
+#dex .mtab .ms{display:none}
+#dex .mtab small{font-size:inherit}
+#dex .mtab small i{font-style:normal}
+@media(max-width:820px){
+ #dex .mtabs{position:sticky;top:var(--mtop,0px);z-index:5;display:grid;grid-auto-flow:column;grid-auto-columns:minmax(0,1fr);gap:4px;margin:0 -8px 8px;padding:8px 8px 0;background:var(--card);border-bottom:2px solid var(--ctl)}
+ #dex .mtab{min-width:0;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:1px;padding:7px 0 6px;line-height:1.15;white-space:nowrap;font-size:min(1.05rem,4.8vw);font-weight:700;border:1px solid var(--ctl);border-bottom:0;border-radius:10px 10px 0 0;background:var(--chipbg);color:var(--ink)}
+ #dex .mtab[aria-selected="true"]{background:var(--card);color:var(--ink);border-color:var(--ctl);border-top:4px solid #d9a93a;padding-top:4px}
+ #dex .mtab .ml,#dex .mtab small i{display:none}
+ #dex .mtab .ms{display:inline}
+ #dex .mtab small{font-size:.85em;font-weight:600;color:var(--muted)}
+}
+body .nm b,body #dex .nm b,body #dex .dxname,body #dex .ic b,body #dex .node,body #dex .node b,body .dnav b,body .mnav b,body .sp .n,body .st .n{overflow-wrap:normal;word-break:normal;hyphens:manual}
+#dex .node b{max-width:100%;min-width:0}
+@media(max-width:820px){
+ header.top .brand{gap:8px}
+ header.top .brand a.hb{font-size:0;gap:0;padding:8px 9px;flex:none}
+ header.top .brand h1 .br{display:none}
+ header.top .brand h1.two .br{display:inline}
+ .mnav a,.mnav a.nx{display:grid;grid-template-columns:auto minmax(0,1fr);grid-template-areas:"i num" "i name";column-gap:8px;row-gap:1px;align-content:center;align-items:center;text-align:left;padding:8px 12px}
+ .mnav a.nx{grid-template-columns:minmax(0,1fr) auto;grid-template-areas:"num i" "name i";text-align:right}
+ .mnav i{grid-area:i}
+ .mnav small{grid-area:num}
+ .mnav b{grid-area:name;white-space:nowrap}
+ #dex .node{width:9.5rem;max-width:100%}
+ #dex .arrow b{text-wrap:balance}
+ #dex .dexno{white-space:nowrap}
+ #dex .ab{flex-direction:column;gap:2px}
+ #dex .ab span:last-child{text-align:left}
+ html body #dex #mv tr.mvrow{display:grid;grid-template-columns:6.4em 36px minmax(0,1.35fr) minmax(0,1.1fr) minmax(0,.9fr);gap:5px 6px;align-items:center;font-size:min(.82rem,3.4vw)}
+ html body #dex #mv tr.mvrow::after{display:none}
+ html body #dex #mv tr.mvrow td{font-size:inherit;white-space:nowrap;margin:0;min-width:0;flex:none}
+ html body #dex #mv tr.mvrow td:nth-last-child(7){grid-row:1;grid-column:4 / 6;justify-self:end;color:var(--muted);font-weight:700}
+ html body #dex #mv tr.mvrow td:nth-last-child(7)[data-lv]::before{content:"Lv. "}
+ html body #dex #mv tr.mvrow td:nth-last-child(6){grid-row:1;grid-column:1 / 4;font-size:1rem;white-space:normal}
+ html body #dex #mv tr.mvrow td:nth-last-child(-n+5){grid-row:2}
+ html body #dex #mv tr.mvrow td .t{font-size:.9em;padding-left:0;padding-right:0;letter-spacing:0}
+ html body #dex #mv tr.mvrow td:nth-last-child(5) .t{display:block;text-align:center}
+ html body #dex #mv .k{display:block}
+ #dex .where table,#dex .where tbody{display:block;width:100%}
+ #dex .where tr:first-child{display:none}
+ #dex .where tr{display:grid;grid-template-columns:auto minmax(0,1fr);grid-auto-flow:row dense;column-gap:12px;row-gap:5px;padding:10px 0;border-bottom:1px solid var(--line)}
+ #dex .where td{border:0;padding:0;min-width:0}
+ #dex .where td:nth-child(1){grid-column:1 / -1}
+ #dex .where td:nth-child(2){grid-column:1}
+ #dex .where td:nth-child(2) small{display:inline;margin-left:8px;white-space:nowrap}
+ #dex .where td:nth-child(n+3){grid-column:2;align-self:center;text-align:right;white-space:nowrap}
+ #dex .where td:has(>div>.both){display:block}
+ #dex .where td>div:has(>.both){margin-bottom:2px}
+ #dex .where td[data-l]{display:flex;flex-wrap:wrap;justify-content:flex-end;align-items:center;gap:2px 8px;white-space:normal}
+ #dex .where td[data-l]::before{content:attr(data-l);font-size:.7rem;font-weight:800;letter-spacing:.8px;text-transform:uppercase;color:var(--muted)}
+ #dex .where td:has(>.both){display:flex;flex-wrap:wrap;justify-content:flex-end;align-items:center;gap:2px 8px}
+ #dex .where td:has(>.both)>.both{order:-1;margin:0}
+ #dex .where td>div:has(>.both){display:flex;flex-basis:100%;flex-wrap:wrap;justify-content:flex-end;align-items:center;gap:0 8px}
+ #dex .where td>div:has(>.both)>.both{margin:0!important}
+ #dex .where tr:has([data-m=Static],[data-m=Roaming]) td:nth-child(n+3){white-space:normal;text-wrap:balance}
+ #dex .where tr:has([data-m=Fish]) td:nth-child(n+3){white-space:normal}
+ #dex .where tr:has([data-m=Fish]) td:nth-child(n+3) div{display:flex;flex-wrap:wrap;justify-content:flex-end;align-items:center;gap:2px 8px;margin-top:4px}
+}
+@media(max-width:360px){
+ #dex .where td:nth-child(n+2){font-size:.86em}
+ #dex .where tr{column-gap:8px}
+ html body #dex #mv tr.mvrow{grid-template-columns:repeat(3,minmax(0,1fr));font-size:min(.82rem,4.2vw)}
+ html body #dex #mv tr.mvrow td:nth-last-child(7){grid-column:3}
+ html body #dex #mv tr.mvrow td:nth-last-child(6){grid-column:1 / 3}
+ html body #dex #mv tr.mvrow td:nth-last-child(-n+3){grid-row:3}
+}
+</style>
 </head>
 <body>
 <header class="top"><div class="bar">
@@ -601,7 +676,7 @@ header.top .left{flex:1;min-width:0}
     <select id="dsort" class="sel" aria-label="Sort by"></select><button id="ddir" class="fbtn" type="button" aria-label="Reverse sort direction"></button>
     <button id="dbtn" class="fbtn" type="button" aria-haspopup="dialog" aria-expanded="false">⚙ Filters <i id="dbadge" hidden>0</i></button>
     <span id="dcount"></span>
-  </div></div>
+  </div><div id="msug"><div id="msugbox" role="listbox" aria-label="Move suggestions" hidden></div></div><div class="tags" id="dtags"></div></div>
   <div id="itCtl" hidden><div class="controls">
     <input id="iq" type="search" placeholder="Search items or areas…" autocomplete="off" aria-label="Search items or areas">
     <select id="ijump" class="sel" aria-label="Jump to category"><option value="">Jump to category…</option></select>
@@ -717,7 +792,7 @@ function render(){
     const rows=vis.map(r=>{
       const sep=prev!==null&&prev!==r.sub;prev=r.sub;
       const hm=r.m==='Fish'?'':(r.hm&&r.hm!=='None'&&r.hm!==r.m?r.hm:'');
-      const meth=`<div class="meth"><span>${r.m}</span>${r.sub?`<small>${hl(r.sub,ts)}</small>`:''}${r.m==='Surf'||r.m==='Rock Smash'||r.m==='Headbutt'||r.m==='Dive'?`<span class="hm">needs ${r.hm}</span>`:''}${r.m==='Hidden'?`<span class="hm">via DexNav</span>`:''}</div>`;
+      const meth=`<div class="meth"><span>${r.m}</span>${r.sub?`<small>${hl(r.sub,ts)}</small>`:''}${r.m==='Hidden'?`<span class="hm">via DexNav</span>`:''}</div>`;
       let cells;
       if(r.m==='Static')cells=`<div class="stat">${r.d.map(s=>`<div class="st${filtering()&&!stMatch(s[0])?' dim':''}"><span class="n">${xl(s[0],hl(s[0],ts))}${tyHtml(s[0])}</span><span class="l">${hl(s[1],ts)}</span><span class="h">${hl(s[2],ts)}</span></div>`).join('')}</div>`;
       else if(r.n==='same')cells=`<div class="same">${NODN?'':`<div class="lab">${PARTS.map(ptag).join('')}</div>`}${cellHtml(r.d,ts)}</div>`;
@@ -801,7 +876,7 @@ function evoWords(t){
   return t.split(' or ').map(one).join(' or ')}
 
 /* ---------- list page ---------- */
-const dxs={q:'',types:new Set(),m:new Set(),ev:new Set(),mode:'cf'};
+const dxs={q:'',types:new Set(),m:new Set(),ev:new Set(),mode:'cf',mv:new Set()};
 const SF=[['dex','Dex number'],['name','Name'],['bst','Total (BST)'],['0','HP'],['1','Attack'],['2','Defense'],['3','Sp. Atk'],['4','Sp. Def'],['5','Speed']];
 $('dsort').innerHTML=SF.map(x=>`<option value="${x[0]}">Sort: ${x[1]}</option>`).join('');
 let ddesc=false;
@@ -811,7 +886,11 @@ $('dsort').onchange=()=>{ddesc=!['name','dex'].includes($('dsort').value);dlabel
 $('ddir').onclick=()=>{ddesc=!ddesc;dlabel();dxRender()};
 const dterms=()=>dxs.q.toLowerCase().split(/\s+/).filter(Boolean);
 const dtext=c=>c._tx||(c._tx=(c.n+' '+c.t.join(' ')+' '+c.ab.map(a=>a[0]).join(' ')).toLowerCase());
+const MVID={};Object.entries(MV).forEach(([id,m])=>(MVID[m.n]||(MVID[m.n]=[])).push(id));
+const mvSet=c=>c._mv||(c._mv=new Set([...c.lv.map(r=>r[1]),...c.tm.map(r=>r[1]),...c.tu,...c.eggm]));
+const knows=(c,n)=>MVID[n].some(i=>mvSet(c).has(i));
 function dxOk(c,ts){
+  if(![...dxs.mv].every(n=>knows(c,n)))return false;
   if(dxs.mode==='cf'&&!c.rn)return false;
   if(!ts.every(t=>dtext(c).includes(t)))return false;
   if(dxs.types.size&&![...dxs.types].every(t=>c.t.includes(t)))return false;
@@ -835,7 +914,31 @@ function dxRender(){
   $('dempty').hidden=list.length>0;
   $('dcount').textContent=`${list.length} of ${dxTotal()} Pokémon`;
   dxSync(list.length)}
-$('dq').oninput=e=>{dxs.q=e.target.value;dxRender()};
+$('dq').oninput=e=>{dxs.q=e.target.value;dxRender();sugShow()};
+/* move suggestions under the search box */
+const mnorm=t=>t.toLowerCase().replace(/[^a-z0-9]/g,'');
+let sug=[],sugAt=-1;
+function sugHide(){$('msugbox').hidden=true;sug=[];sugAt=-1}
+function sugCount(n){const q=dxs.q;dxs.mv.add(n);const k=CARDS.filter(x=>(x.mem||[x.c]).some(c=>dxOk(c,[]))).length;dxs.mv.delete(n);return k}
+function sugShow(){const q=mnorm($('dq').value);sugAt=-1;
+  if(q.length<3)return sugHide();
+  const rank=n=>{const m=mnorm(n);return m===q?0:m.startsWith(q)?1:n.toLowerCase().split(/[\s-]+/).some(w=>w.startsWith(q))?2:9};
+  sug=Object.keys(MVID).filter(n=>!dxs.mv.has(n)&&rank(n)<9).sort((a,b)=>rank(a)-rank(b)||a.localeCompare(b)).map(n=>[n,sugCount(n)]).filter(x=>x[1]).slice(0,4);
+  if(!sug.length)return sugHide();
+  const b=$('msugbox'),d=$('dq');const r=d.getBoundingClientRect();b.style.left=r.left-$('msug').getBoundingClientRect().left+'px';b.style.width=r.width+'px';
+  b.innerHTML=sug.map(([n,k])=>`<button type="button" role="option" data-add="${esc(n)}"><span class="ty ty-${MV[MVID[n][0]].t}"></span>Move: ${esc(n)}<small>${k} Pokémon</small></button>`).join('');
+  b.hidden=false}
+function sugPick(n){dxs.mv.add(n);dxs.q='';$('dq').value='';sugHide();dxRender()}
+$('msugbox').addEventListener('mousedown',e=>e.preventDefault());
+$('msugbox').onclick=e=>{const b=e.target.closest('button');if(b)sugPick(b.dataset.add)};
+$('dtags').onclick=e=>{const b=e.target.closest('button');if(b){dxs.mv.delete(b.dataset.mv);dxRender()}};
+$('dq').addEventListener('keydown',e=>{
+  if($('msugbox').hidden)return;
+  if(e.key==='ArrowDown'||e.key==='ArrowUp'){e.preventDefault();sugAt=(sugAt+(e.key==='ArrowDown'?1:sugAt<0?0:-1)+sug.length)%sug.length;[...$('msugbox').children].forEach((b,i)=>b.classList.toggle('on',i===sugAt))}
+  else if(e.key==='Enter'){const hit=sugAt>=0?sug[sugAt]:sug.find(x=>mnorm(x[0])===mnorm($('dq').value));if(hit){e.preventDefault();sugPick(hit[0])}}
+  else if(e.key==='Escape'){e.preventDefault();sugHide()}});
+$('dq').addEventListener('blur',sugHide);
+$('dq').addEventListener('focus',sugShow);
 
 /* filters panel for the Pokédex (reuses the Encounters panel shell) */
 let pmode='enc';
@@ -846,10 +949,11 @@ function buildDPanel(){
   const es=EVA.map((k,i)=>`<button type="button" class="fev${dxs.ev.has(i)?' on':''}" data-df="e" data-v="${i}" title="${EVN[i]}" aria-pressed="${dxs.ev.has(i)}">${k}</button>`);
   $('fpanel').innerHTML=`<div class="fsec"><h4>Type</h4>${lines(ts,6,'t')}</div><div class="fsec"><h4>Where it appears</h4>${lines(ms,4)}</div><div class="fsec"><h4>EV yield</h4>${lines(es,3,'e')}</div><div class="ffoot"><button type="button" class="fclr" id="fclr">Clear all</button><button type="button" class="fgo" id="fgo"></button></div>`}
 let dLast=0;
-function dxSync(n){dLast=n;const c=dxs.types.size+dxs.m.size+dxs.ev.size;const b=$('dbadge');b.textContent=c;b.hidden=!c;
+function dxSync(n){dLast=n;
+  $('dtags').innerHTML=[...dxs.mv].map(v=>`<span class="tagc">Move: ${esc(v)}<button type="button" data-mv="${esc(v)}" aria-label="Remove ${esc(v)}">×</button></span>`).join('');const c=dxs.types.size+dxs.m.size+dxs.ev.size;const b=$('dbadge');b.textContent=c;b.hidden=!c;
   const g=$('fgo');if(g&&pmode==='dex')g.textContent=n?`Show ${n} Pokémon`:'No matches';padHdr()}
 function dxToggle(k,v){const s=k==='t'?dxs.types:k==='m'?dxs.m:dxs.ev;const val=k==='e'?+v:v;s.has(val)?s.delete(val):s.add(val);if(!$('fpanel').hidden)buildDPanel();dxRender()}
-function dxClear(){dxs.types.clear();dxs.m.clear();dxs.ev.clear();if(!$('fpanel').hidden)buildDPanel();dxRender()}
+function dxClear(){dxs.types.clear();dxs.m.clear();dxs.ev.clear();dxs.mv.clear();if(!$('fpanel').hidden)buildDPanel();dxRender()}
 $('dbtn').onclick=()=>{if(!$('fpanel').hidden&&pmode==='dex')return closePanel();pmode='dex';openPanel()};
 
 /* ---------- entry page ---------- */
@@ -885,10 +989,14 @@ function statsHtml(c){const st=c.st;let h='';
   return h+note}
 function genderTxt(g){if(g.none)return 'Genderless';const f=g.f;if(f===0)return '100% male';if(f===100)return '100% female';return `${+(100-f).toFixed(1)}% male, ${f}% female`}
 function mrow(id,lead,isNew){const m=MV[id];
-  return `<tr class="mvrow" data-m="${id}" tabindex="0">${lead!=null?`<td class="n">${lead}</td>`:''}<td><b>${esc(m.n)}</b>${isNew?'<span class="newb">NEW</span>':''}</td><td>${T(m.t)}</td><td>${K(m.k)}</td><td class="n">${m.p}</td><td class="n">${m.a}</td><td class="n">${m.pp}</td></tr>`}
+  return `<tr class="mvrow" data-m="${id}" tabindex="0">${lead!=null?`<td class="n"${typeof lead==='number'?' data-lv':''}>${lead}</td>`:''}<td><b>${esc(m.n)}</b>${isNew?'<span class="newb">NEW</span>':''}</td><td>${T(m.t)}</td><td>${K(m.k)}</td><td class="n">${m.p}</td><td class="n">${m.a}</td><td class="n">${m.pp}</td></tr>`}
 const MCOLS=['Move','Type','Kind','Power','Acc.','PP'];
 const thr=a=>'<tr>'+a.map(x=>`<th>${x}</th>`).join('')+'</tr>';
 const MT=[['lv','Level up'],['tm','TM / HM'],['egg','Egg'],['tu','Tutor']];
+const MSHORT={lv:'Level',tm:'TM/HM',egg:'Egg',tu:'Tutor'};
+function mtopSet(){const h=document.querySelector('header.top');document.documentElement.style.setProperty('--mtop',Math.max(0,h.offsetHeight+(parseFloat(getComputedStyle(h).top)||0))+'px')}
+new ResizeObserver(()=>requestAnimationFrame(mtopSet)).observe(document.querySelector('header.top'));
+window.addEventListener('resize',()=>requestAnimationFrame(mtopSet));
 function movesBody(c,tab){
   const nw=new Set(tab==='lv'?c.nl:tab==='tm'?c.nt:tab==='egg'?c.ne:c.nu);
   if(tab==='lv')return '<table>'+thr(['Lv.'].concat(MCOLS))+c.lv.map(r=>mrow(r[1],r[0]?r[0]:'Evo',nw.has(r[1]))).join('')+'</table>';
@@ -900,12 +1008,12 @@ function whereHtml(c){
   if(w.length){
     h+='<div class="scroll"><table>'+(NODN?'<tr><th>Area</th><th>Method</th><th>Chance</th></tr>':'<tr><th>Area</th><th>Method</th><th>Day</th><th>Night</th></tr>')+w.map(e=>{
       const area=`<td><a class="al" href="#enc/${e.ai}">${esc(e.area)}</a>${e.sub?`<small>${esc(e.sub)}</small>`:''}</td>`;
-      const hm=(e.m==='Surf'||e.m==='Rock Smash'||e.m==='Headbutt'||e.m==='Dive')?`<small>needs ${esc(e.hm)}</small>`:e.m==='Hidden'?'<small>via DexNav</small>':'';
+      const hm=e.m==='Hidden'?'<small>via DexNav</small>':'';
       const meth=`<td><span class="mchip" data-m="${e.m}">${e.m}</span>${hm}</td>`;
       if(e.m==='Static')return `<tr>${area}${meth}<td${NODN?'':' colspan="2"'}>${e.st.map(s=>`<div>${esc(s[0])} · ${esc(s[1])}</div>`).join('')}</td></tr>`;
       if(e.n==='same')return `<tr>${area}${meth}<td${NODN?'':' colspan="2"'}>${cell(e.d)}${NODN?'':`<span class="both">${PARTS.length>2?'All day parts':'Day &amp; Night'}</span>`}</td></tr>`;
       if(e.g)return `<tr>${area}${meth}<td colspan="2">${e.g.filter(x=>x[1]).map(([ls,c])=>`<div><span class="both" style="margin:0 6px 0 0">${esc(ls.join(' · '))}</span>${cell(c)}</div>`).join('')}</td></tr>`;
-      return `<tr>${area}${meth}<td>${cell(e.d)}</td><td>${cell(e.n)}</td></tr>`}).join('')+'</table></div>'}
+      return `<tr>${area}${meth}<td data-l="Day">${cell(e.d)}</td><td data-l="Night">${cell(e.n)}</td></tr>`}).join('')+'</table></div>'}
   const pre=[];
   if(c.mg){const e=MPAR[c.k];if(e){const vm=/^(Mega Evolve|Primal Reversion|Ultra Burst) /.exec(e.t);pre.push(`${vm?vm[1]:'Change'} <a href="#dex/${e.a}">${esc(BYKEY[e.a].n)}</a> ${esc(e.t.replace(/^(Mega Evolve|Primal Reversion|Ultra Burst) /,''))}.`)}}
   else(PAR[c.k]||[]).forEach(e=>pre.push(`Evolve <a href="#dex/${e.a}">${esc(BYKEY[e.a].n)}</a> ${esc(evoWords(e.t))}.`));
@@ -947,7 +1055,7 @@ function entryHtml(c){
    <h2 style="margin-top:16px">Breeding and training</h2>
    <div class="kv"><span>Egg groups</span><span>${c.eg.length?esc(c.eg.join(', ')):'—'}</span><span>Gender</span><span>${genderTxt(c.g)}</span><span>Egg cycles</span><span>${c.cy}</span><span>Growth rate</span><span>${esc(c.gr)}</span><span>Base friendship</span><span>${c.fr}</span><span>Base exp</span><span>${c.ex}</span></div></section></div>
  <section class="card"><h2 style="text-align:center">Evolution</h2>${hasEvo?`<div class="chainwrap">${etree(root,c.k)}</div>`:'<p style="text-align:center;margin:0;color:var(--muted)">Does not evolve.</p>'}</section>
- <section class="card"><h2>Moves</h2>${tabs.length?`<div class="mtabs" role="tablist" id="mtabs">${tabs.map(([k,l])=>`<button class="mtab" type="button" role="tab" aria-selected="${k===cur.tab}" data-t="${k}">${l} (${(k==='lv'?c.lv:k==='tm'?c.tm:k==='egg'?c.eggm:c.tu).length})</button>`).join('')}</div><div class="scroll" id="mv">${movesBody(c,cur.tab)}</div><div class="note">Click a move for what it does.${[c.nl,c.nt,c.nu,c.ne].some(a=>a.length)?' NEW marks a move this Pokémon does not learn in the base game.':''}</div>`:'<div class="note">No moves listed.</div>'}</section>
+ <section class="card"><h2>Moves</h2>${tabs.length?`<div class="mtabs" role="tablist" id="mtabs">${tabs.map(([k,l])=>`<button class="mtab" type="button" role="tab" aria-selected="${k===cur.tab}" data-t="${k}"><span class="ml">${l}</span><span class="ms">${MSHORT[k]}</span> <small><i>(</i>${(k==='lv'?c.lv:k==='tm'?c.tm:k==='egg'?c.eggm:c.tu).length}<i>)</i></small></button>`).join('')}</div><div class="scroll" id="mv">${movesBody(c,cur.tab)}</div><div class="note">Click a move for what it does.${[c.nl,c.nt,c.nu,c.ne].some(a=>a.length)?' NEW marks a move this Pokémon does not learn in the base game.':''}</div>`:'<div class="note">No moves listed.</div>'}</section>
  <section class="card where"><h2>Where to find it</h2>${whereHtml(c)}</section>
  ${navHtml(c).bar}`}
 function showEntryPage(k){const c=BYKEY[k];cur={k,shiny:false,form:0,tab:'lv'};
@@ -958,7 +1066,8 @@ E.addEventListener('click',e=>{
   const fb=e.target.closest('[data-form]');
   if(fb){cur.form=+fb.dataset.form;E.querySelectorAll('[data-form]').forEach(x=>x.setAttribute('aria-pressed',x===fb));fillSprites();fillTypes();return}
   const mt=e.target.closest('.mtab');
-  if(mt){cur.tab=mt.dataset.t;E.querySelectorAll('.mtab').forEach(x=>x.setAttribute('aria-selected',x===mt));$('mv').innerHTML=movesBody(BYKEY[cur.k],cur.tab);return}
+  if(mt){cur.tab=mt.dataset.t;E.querySelectorAll('.mtab').forEach(x=>x.setAttribute('aria-selected',x===mt));$('mv').innerHTML=movesBody(BYKEY[cur.k],cur.tab);
+    if(matchMedia('(max-width:820px)').matches){mtopSet();const gap=$('mv').getBoundingClientRect().top-$('mtabs').getBoundingClientRect().bottom;if(gap<0)window.scrollBy(0,gap)}return}
   const r=e.target.closest('.mvrow');if(r)openMove(r.dataset.m)});
 E.addEventListener('keydown',e=>{if(e.key==='Enter'){const r=e.target.closest('.mvrow');if(r)openMove(r.dataset.m)}});
 function openMove(id){const m=MV[id];
@@ -1077,6 +1186,28 @@ function itShowEntry(k){
   document.title=o.n+' – Pokémon '+HACKNAME+' Items'}
 $('itentry').addEventListener('click',e=>{if(e.target.closest('#itback'))location.hash='#items'});
 dlabel();dxRender();route();
+</script>
+<script id="rd-tidyjs">
+/* names shrink to fit instead of splitting mid-word */
+(()=>{const SEL='.nm b,#dex .dxname,#dex .ic b,#dex .node b,.dnav b,.mnav b,.sp .n,.st .n';
+const over=e=>e.clientWidth&&e.scrollWidth>e.clientWidth+1;
+function fit(){
+  const all=[...document.querySelectorAll(SEL)];
+  all.forEach(e=>{if(e.dataset.fit){e.style.fontSize='';e.style.whiteSpace='';delete e.dataset.fit}});
+  all.filter(over).forEach(e=>{e.dataset.fit=1;let f=parseFloat(getComputedStyle(e).fontSize);
+    while(over(e)&&f>11){f-=.5;e.style.fontSize=f+'px'}
+    if(over(e))e.style.whiteSpace='normal'});
+  const h=document.querySelector('header.top .brand h1');
+  if(h&&!h.querySelector('.br')){const t=h.firstChild,i=t.data.indexOf(' ');if(i>0){const rest=t.splitText(i+1),br=document.createElement('br');br.className='br';h.insertBefore(br,rest)}}
+  if(h)h.classList.remove('two');
+  if(h){h.style.fontSize='';h.style.whiteSpace='';if(innerWidth<=820){h.style.whiteSpace='nowrap';let f=parseFloat(getComputedStyle(h).fontSize);const min=f*.6;
+    while(h.scrollWidth>h.clientWidth+1&&f>min){f-=.5;h.style.fontSize=f+'px'}
+    if(h.scrollWidth>h.clientWidth+1){h.classList.add('two');h.style.fontSize='';f=parseFloat(getComputedStyle(h).fontSize);
+      while(h.scrollWidth>h.clientWidth+1&&f>min){f-=.5;h.style.fontSize=f+'px'}}}}}
+let q=0;const go=()=>{if(!q)q=requestAnimationFrame(()=>{q=0;fit()})};
+new MutationObserver(go).observe(document.body,{childList:true,subtree:true,attributes:true,attributeFilter:['hidden']});
+new MutationObserver(go).observe(document.documentElement,{attributes:true,attributeFilter:['style']});
+addEventListener('resize',go);addEventListener('hashchange',go);if(document.fonts)document.fonts.ready.then(go);go()})();
 </script>
 </body>
 </html>

@@ -79,6 +79,31 @@
  ],
  "entries": [
   {
+   "date": "2026-12-14",
+   "hacks": [
+    "crystal-advance-redux",
+    "gold",
+    "lazarus",
+    "gen-3-evolved",
+    "mystic-crystal",
+    "aesthetic-red",
+    "silver-mirror",
+    "phoenix-red",
+    "brisk-emerald",
+    "riverteal",
+    "crystal-inheritance",
+    "elysium",
+    "crestfall",
+    "bills-secret-garden-dx",
+    "ceruleum",
+    "classic",
+    "rowe",
+    "emerald-adventure"
+   ],
+   "title": "Added move searchability & mobile changes",
+   "details": "Added ability to search by learned moves (levelup, evo, tm, etc.), plus the move tabs and location cards are cleaner on mobile"
+  },
+  {
    "date": "2026-12-13",
    "hacks": [
     "journey",

@@ -79,6 +79,32 @@
  ],
  "entries": [
   {
+   "date": "2026-12-13",
+   "hacks": [
+    "journey",
+    "crystal-advance-redux",
+    "gold",
+    "lazarus",
+    "gen-3-evolved",
+    "mystic-crystal",
+    "aesthetic-red",
+    "silver-mirror",
+    "phoenix-red",
+    "brisk-emerald",
+    "riverteal",
+    "crystal-inheritance",
+    "elysium",
+    "crestfall",
+    "bills-secret-garden-dx",
+    "ceruleum",
+    "classic",
+    "rowe",
+    "emerald-adventure"
+   ],
+   "title": "format change and added easier dex navigation",
+   "details": "overhauled formatting and added prev/next dex buttons for all roms"
+  },
+  {
    "date": "2026-12-12",
    "hacks": [
     "gen-3-evolved"

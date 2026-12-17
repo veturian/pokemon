@@ -79,6 +79,13 @@
  ],
  "entries": [
   {
+   "date": "2026-12-16",
+   "hacks": [
+    "crystal-advance-redux"
+   ],
+   "title": "Updated for v16-12-2026"
+  },
+  {
    "date": "2026-12-15",
    "hacks": [
     "journey"

@@ -79,6 +79,14 @@
  ],
  "entries": [
   {
+   "date": "2026-12-17",
+   "hacks": [
+    "gen-3-evolved"
+   ],
+   "title": "Corrected overlapping atlas issue",
+   "details": "Hoenn Wilderness was overlapping Route 119; corrected and added gate pins to show its connections to 111 and 119."
+  },
+  {
    "date": "2026-12-16",
    "hacks": [
     "crystal-advance-redux"

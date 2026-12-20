@@ -75,9 +75,20 @@
   {
    "id": "journey",
    "name": "Journey"
+  },
+  {
+   "id": "extreme-yellow",
+   "name": "Extreme Yellow"
   }
  ],
  "entries": [
+  {
+   "date": "2026-12-19",
+   "hacks": [
+    "extreme-yellow"
+   ],
+   "title": "Added Extreme Yellow v2.0"
+  },
   {
    "date": "2026-12-17",
    "hacks": [

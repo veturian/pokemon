@@ -1,7 +1,7 @@
 /* ROMDocs service worker: online first, saved copy when offline.
    Each page is saved the first time it is opened, so guides you have
    visited keep working without a connection. */
-const CACHE = 'romdocs-v1';
+const CACHE = 'romdocs-v2';
 const CORE = ['./', 'manifest.webmanifest', 'icons/icon-192.png', 'icons/icon-512.png'];
 const OFFLINE_PAGE = `<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>ROMDocs · Offline</title>
 <style>body{margin:0;min-height:100vh;display:flex;align-items:center;justify-content:center;background:#10161a;color:#f1efe8;font:17px/1.5 system-ui,-apple-system,"Segoe UI",sans-serif;text-align:center}
@@ -26,17 +26,21 @@ self.addEventListener('fetch', e => {
   if (req.method !== 'GET') return;
   const url = new URL(req.url);
   if (url.origin !== self.location.origin) return; // analytics and outside links go straight to the network
+  // One saved copy per page: tracking tails such as ?fbclid=... never create their own copy.
+  const key = url.origin + url.pathname;
   e.respondWith(
-    fetch(req)
+    // 'no-cache' makes the browser check with the server every time (a quick
+    // 304 when nothing changed) instead of reusing its 10-minute HTTP copy.
+    fetch(req, { cache: 'no-cache' })
       .then(res => {
         if (res.ok && res.type === 'basic') {
           const copy = res.clone();
-          caches.open(CACHE).then(c => c.put(req, copy));
+          caches.open(CACHE).then(c => c.put(key, copy));
         }
         return res;
       })
       .catch(async () => {
-        const hit = await caches.match(req, { ignoreSearch: true });
+        const hit = await caches.match(key) || await caches.match(req, { ignoreSearch: true });
         if (hit) return hit;
         if (req.mode === 'navigate') {
           return new Response(OFFLINE_PAGE, { status: 503, headers: { 'Content-Type': 'text/html; charset=utf-8' } });

@@ -83,6 +83,13 @@
  ],
  "entries": [
   {
+   "date": "2026-12-22",
+   "hacks": [
+    "gen-3-evolved"
+   ],
+   "title": "added gender pickers; updated fonts"
+  },
+  {
    "date": "2026-12-20",
    "hacks": [
     "riverteal"

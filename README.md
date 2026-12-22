@@ -2,7 +2,7 @@
 
 **Pokémon ROM Hack Guides.** Searchable reference guides for Pokémon ROM hacks, built to look things up while you play.
 
-**Live site:** https://veturian.github.io/pokemon/
+**Live site:** https://romdocs.app/
 
 **Follow:** [Instagram](https://www.instagram.com/romdocs/) · [Facebook](https://www.facebook.com/ROMDocs)
 
@@ -15,25 +15,25 @@
 
 | Hack | Base game | Pokédex | Wild Encounters | Items | Info | Atlas |
 |---|---|:-:|:-:|:-:|:-:|:-:|
-| [Aesthetic Red](https://veturian.github.io/pokemon/aesthetic-red/) | FireRed | ✓ | ✓ | ✓ | | ✓ |
-| [Bill's Secret Garden DX](https://veturian.github.io/pokemon/bills-secret-garden-dx/) | FireRed | ✓ | ✓ | ✓ | | |
-| [Brisk Emerald](https://veturian.github.io/pokemon/brisk-emerald/) | Emerald | ✓ | ✓ | ✓ | | |
-| [Ceruleum](https://veturian.github.io/pokemon/ceruleum/) | Emerald | ✓ | ✓ | ✓ | | |
-| [Classic](https://veturian.github.io/pokemon/classic/) | Emerald | ✓ | ✓ | ✓ | | |
-| [Crestfall](https://veturian.github.io/pokemon/crestfall/) | Emerald | ✓ | ✓ | ✓ | | |
-| [Crystal Advance Redux](https://veturian.github.io/pokemon/crystal-advance-redux/) | FireRed | ✓ | ✓ | ✓ | ✓ | |
-| [Crystal Inheritance](https://veturian.github.io/pokemon/crystal-inheritance/) | Crystal | ✓ | ✓ | ✓ | | |
-| [Elysium](https://veturian.github.io/pokemon/elysium/) | FireRed | ✓ | ✓ | | | |
-| [Emerald Adventure](https://veturian.github.io/pokemon/emerald-adventure/) | Emerald | ✓ | ✓ | ✓ | | |
-| [Generation 3 Evolved](https://veturian.github.io/pokemon/gen-3-evolved/) | FireRed | ✓ | ✓ | ✓ | ✓ | ✓ |
-| [gold.](https://veturian.github.io/pokemon/gold/) | Gold | ✓ | ✓ | ✓ | | |
-| [Journey](https://veturian.github.io/pokemon/journey/) | FireRed | ✓ | ✓ | ✓ | ✓ | |
-| [Lazarus](https://veturian.github.io/pokemon/lazarus/) | Emerald | ✓ | ✓ | ✓ | ✓ | ✓ |
-| [Mystic Crystal](https://veturian.github.io/pokemon/mystic-crystal/) | Crystal | ✓ | ✓ | ✓ | | ✓ |
-| [Phoenix Red](https://veturian.github.io/pokemon/phoenix-red/) | FireRed | ✓ | ✓ | ✓ | | |
-| [RiverTeal](https://veturian.github.io/pokemon/riverteal/) | Emerald | ✓ | ✓ | ✓ | ✓ | ✓ |
-| [R.O.W.E.](https://veturian.github.io/pokemon/rowe/) | Emerald | ✓ | ✓ | ✓ | | |
-| [Silver Mirror](https://veturian.github.io/pokemon/silver-mirror/) | Crystal | ✓ | ✓ | ✓ | | ✓ |
+| [Aesthetic Red](https://romdocs.app/aesthetic-red/) | FireRed | ✓ | ✓ | ✓ | | ✓ |
+| [Bill's Secret Garden DX](https://romdocs.app/bills-secret-garden-dx/) | FireRed | ✓ | ✓ | ✓ | | |
+| [Brisk Emerald](https://romdocs.app/brisk-emerald/) | Emerald | ✓ | ✓ | ✓ | | |
+| [Ceruleum](https://romdocs.app/ceruleum/) | Emerald | ✓ | ✓ | ✓ | | |
+| [Classic](https://romdocs.app/classic/) | Emerald | ✓ | ✓ | ✓ | | |
+| [Crestfall](https://romdocs.app/crestfall/) | Emerald | ✓ | ✓ | ✓ | | |
+| [Crystal Advance Redux](https://romdocs.app/crystal-advance-redux/) | FireRed | ✓ | ✓ | ✓ | ✓ | |
+| [Crystal Inheritance](https://romdocs.app/crystal-inheritance/) | Crystal | ✓ | ✓ | ✓ | | |
+| [Elysium](https://romdocs.app/elysium/) | FireRed | ✓ | ✓ | | | |
+| [Emerald Adventure](https://romdocs.app/emerald-adventure/) | Emerald | ✓ | ✓ | ✓ | | |
+| [Generation 3 Evolved](https://romdocs.app/gen-3-evolved/) | FireRed | ✓ | ✓ | ✓ | ✓ | ✓ |
+| [gold.](https://romdocs.app/gold/) | Gold | ✓ | ✓ | ✓ | | |
+| [Journey](https://romdocs.app/journey/) | FireRed | ✓ | ✓ | ✓ | ✓ | |
+| [Lazarus](https://romdocs.app/lazarus/) | Emerald | ✓ | ✓ | ✓ | ✓ | ✓ |
+| [Mystic Crystal](https://romdocs.app/mystic-crystal/) | Crystal | ✓ | ✓ | ✓ | | ✓ |
+| [Phoenix Red](https://romdocs.app/phoenix-red/) | FireRed | ✓ | ✓ | ✓ | | |
+| [RiverTeal](https://romdocs.app/riverteal/) | Emerald | ✓ | ✓ | ✓ | ✓ | ✓ |
+| [R.O.W.E.](https://romdocs.app/rowe/) | Emerald | ✓ | ✓ | ✓ | | |
+| [Silver Mirror](https://romdocs.app/silver-mirror/) | Crystal | ✓ | ✓ | ✓ | | ✓ |
 
 ## Requests and questions
 

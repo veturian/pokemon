@@ -84,6 +84,13 @@
  "entries": [
   {
    "date": "2026-12-22",
+   "hacks": [],
+   "title": "Added community documentation for 4 ROMs",
+   "site": true,
+   "details": "Added Amethyst, Soul Gold, Heart & Soul, and Sword & Shield Ultimate+, who have all created their own documentation in a similar fashion to mine. I will not be updating anything from their guides, but just providing a central place to find even more documentation."
+  },
+  {
+   "date": "2026-12-22",
    "hacks": [
     "gold"
    ],

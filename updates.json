@@ -83,6 +83,13 @@
  ],
  "entries": [
   {
+   "date": "2026-12-23",
+   "hacks": [
+    "crystal-advance-redux"
+   ],
+   "title": "updated for v23-12-2026"
+  },
+  {
    "date": "2026-12-22",
    "hacks": [],
    "title": "Added community documentation for 5 ROMs",

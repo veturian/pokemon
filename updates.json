@@ -92,6 +92,13 @@
  "entries": [
   {
    "date": "2026-12-24",
+   "hacks": [],
+   "title": "added 4 external hacks",
+   "site": true,
+   "details": "Radical Red, Emerald Legacy, Emerald Imperium, and Emerald Azure"
+  },
+  {
+   "date": "2026-12-24",
    "hacks": [
     "modern-emerald"
    ],

@@ -83,9 +83,20 @@
   {
    "id": "unbound",
    "name": "Unbound"
+  },
+  {
+   "id": "modern-emerald",
+   "name": "Modern Emerald"
   }
  ],
  "entries": [
+  {
+   "date": "2026-12-24",
+   "hacks": [
+    "modern-emerald"
+   ],
+   "title": "Added v3.6"
+  },
   {
    "date": "2026-12-23",
    "hacks": [

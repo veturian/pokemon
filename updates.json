@@ -79,9 +79,20 @@
   {
    "id": "extreme-yellow",
    "name": "Extreme Yellow"
+  },
+  {
+   "id": "unbound",
+   "name": "Unbound"
   }
  ],
  "entries": [
+  {
+   "date": "2026-12-23",
+   "hacks": [
+    "unbound"
+   ],
+   "title": "added Unbound v2.1.1.1"
+  },
   {
    "date": "2026-12-23",
    "hacks": [

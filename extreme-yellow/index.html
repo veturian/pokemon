@@ -3,21 +3,21 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Pokémon Extreme Yellow – Pokédex and Wild Encounters</title>
-<meta name="description" content="Pokédex, wild encounter and item locations for Pokémon Extreme Yellow, a Pokémon ROM hack.">
+<title>Pokémon Extreme Yellow Documentation &amp; Wiki – Pokédex, Locations, Items</title>
+<meta name="description" content="Documentation and wiki for Pokémon Extreme Yellow: Pokédex, wild encounter locations and items.">
 <link rel="canonical" href="https://romdocs.app/extreme-yellow/">
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="Pokémon ROM Hack Guides">
-<meta property="og:title" content="Pokémon Extreme Yellow – Pokédex, Wild Encounters and Items">
-<meta property="og:description" content="Pokédex, wild encounter and item locations for Pokémon Extreme Yellow, a Pokémon ROM hack.">
+<meta property="og:title" content="Pokémon Extreme Yellow Documentation &amp; Wiki – Pokédex, Locations, Items">
+<meta property="og:description" content="Documentation and wiki for Pokémon Extreme Yellow: Pokédex, wild encounter locations and items.">
 <meta property="og:url" content="https://romdocs.app/extreme-yellow/">
 <meta property="og:image" content="https://romdocs.app/og-romdocs.png">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
 <meta property="og:image:alt" content="Pokémon ROM Hack Guides: searchable Pokédex and wild encounter guides">
 <meta name="twitter:card" content="summary_large_image">
-<meta name="twitter:title" content="Pokémon Extreme Yellow – Pokédex, Wild Encounters and Items">
-<meta name="twitter:description" content="Pokédex, wild encounter and item locations for Pokémon Extreme Yellow, a Pokémon ROM hack.">
+<meta name="twitter:title" content="Pokémon Extreme Yellow Documentation &amp; Wiki – Pokédex, Locations, Items">
+<meta name="twitter:description" content="Documentation and wiki for Pokémon Extreme Yellow: Pokédex, wild encounter locations and items.">
 <meta name="twitter:image" content="https://romdocs.app/og-romdocs.png">
 <meta name="theme-color" content="#1a1d23">
 <style>
@@ -1224,7 +1224,7 @@ function route(){
   $('dxlist').hidden=next!=='list';$('dxentry').hidden=next!=='entry';$('itlist').hidden=next!=='iList';$('itentry').hidden=next!=='iEntry';$('itCtl').hidden=next!=='iList';$('info').hidden=next!=='info';
   setTabs(next);
   if(next==='enc'){
-    document.title='Pokémon '+HACKNAME+' – Pokédex and Wild Encounters';
+    document.title='Pokémon '+HACKNAME+' Documentation & Wiki – Pokédex, Locations, Items';
     if(p[1]!==undefined&&p[1]!==''&&DATA[+p[1]]){selM.clear();selT.clear();selE.clear();$('q').value='';render();padHdr();
       const el=document.getElementById('a'+(+p[1]));if(el)setTimeout(()=>{padHdr();el.scrollIntoView()},0)}
     else{render();padHdr();window.scrollTo(0,mem.enc)}
@@ -1232,7 +1232,7 @@ function route(){
   else if(next==='iEntry'){padHdr();itShowEntry(p[1]);window.scrollTo(0,0)}
   else if(next==='info'){document.title='Pokémon '+HACKNAME+' – Info';infoRender();padHdr();const el=p[1]&&document.getElementById('inf-'+p[1]);if(el)setTimeout(()=>{padHdr();el.scrollIntoView()},0);else window.scrollTo(0,0)}
   else if(next==='iList'){document.title='Pokémon '+HACKNAME+' – Items';itRender();padHdr();window.scrollTo(0,mem.items)}
-  else{document.title='Pokémon '+HACKNAME+' – Pokédex and Wild Encounters';padHdr();window.scrollTo(0,mem.dex)}
+  else{document.title='Pokémon '+HACKNAME+' Documentation & Wiki – Pokédex, Locations, Items';padHdr();window.scrollTo(0,mem.dex)}
 }
 $('tabdex').onclick=()=>{location.hash='#dex'};
 $('tabenc').onclick=()=>{location.hash='#enc'};

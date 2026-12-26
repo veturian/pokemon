@@ -91,6 +91,22 @@
  ],
  "entries": [
   {
+   "date": "2026-12-26",
+   "hacks": [
+    "aesthetic-red",
+    "bills-secret-garden-dx",
+    "crestfall",
+    "extreme-yellow",
+    "gen-3-evolved",
+    "journey",
+    "modern-emerald",
+    "riverteal",
+    "unbound"
+   ],
+   "title": "added trainers, team builder, and dex log features",
+   "details": "3 substantial feature updates for a few hacks; more to come"
+  },
+  {
    "date": "2026-12-24",
    "hacks": [],
    "title": "added 4 external hacks",

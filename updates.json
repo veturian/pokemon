@@ -87,9 +87,25 @@
   {
    "id": "modern-emerald",
    "name": "Modern Emerald"
+  },
+  {
+   "id": "https://hoennslastwish.pages.dev",
+   "name": "Hoenn's Last Wish"
+  },
+  {
+   "id": "https://crystaldex.vercel.app",
+   "name": "Low Budget Crystal"
   }
  ],
  "entries": [
+  {
+   "date": "2026-12-27",
+   "hacks": [
+    "https://hoennslastwish.pages.dev",
+    "https://crystaldex.vercel.app"
+   ],
+   "title": "added external doc links for 2 hacks"
+  },
   {
    "date": "2026-12-26",
    "hacks": [

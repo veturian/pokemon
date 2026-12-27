@@ -100,6 +100,13 @@
  "entries": [
   {
    "date": "2026-12-27",
+   "hacks": [],
+   "title": "added box art credits",
+   "site": true,
+   "details": "Added links to where I found all box art, and include artist or posters name. Please let me know if anything is incorrect."
+  },
+  {
+   "date": "2026-12-27",
    "hacks": [
     "https://hoennslastwish.pages.dev",
     "https://crystaldex.vercel.app"

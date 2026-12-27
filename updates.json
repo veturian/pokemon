@@ -93,6 +93,14 @@
   {
    "date": "2026-12-26",
    "hacks": [
+    "brisk-emerald",
+    "ceruleum"
+   ],
+   "title": "added trainers, team builder, and dex log features"
+  },
+  {
+   "date": "2026-12-26",
+   "hacks": [
     "aesthetic-red",
     "bills-secret-garden-dx",
     "crestfall",

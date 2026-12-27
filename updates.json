@@ -95,9 +95,20 @@
   {
    "id": "https://crystaldex.vercel.app",
    "name": "Low Budget Crystal"
+  },
+  {
+   "id": "peridot",
+   "name": "Peridot Version"
   }
  ],
  "entries": [
+  {
+   "date": "2026-12-27",
+   "hacks": [
+    "peridot"
+   ],
+   "title": "added Peridot v2.3.1"
+  },
   {
    "date": "2026-12-27",
    "hacks": [

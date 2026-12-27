@@ -93,6 +93,14 @@
   {
    "date": "2026-12-26",
    "hacks": [
+    "crystal-advance-redux"
+   ],
+   "title": "updated for v26-12-2026",
+   "details": "also added the new features; dex log & team builder. no trainer page per dev request"
+  },
+  {
+   "date": "2026-12-26",
+   "hacks": [
     "brisk-emerald",
     "ceruleum"
    ],

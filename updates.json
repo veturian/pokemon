@@ -141,6 +141,13 @@
   {
    "date": "2026-12-28",
    "hacks": [
+    "ceruleum"
+   ],
+   "title": "removed story spoiler content"
+  },
+  {
+   "date": "2026-12-28",
+   "hacks": [
     "peridot",
     "https://hoennslastwish.pages.dev",
     "https://crystaldex.vercel.app",

@@ -226,6 +226,13 @@ mark{background:#ffe066;color:#000;border-radius:3px;padding:0 1px;box-shadow:0 
 #fpanel{position:fixed;z-index:41;width:27rem;max-width:calc(100vw - 16px);overflow:auto;background:var(--card);color:var(--ink);border:1px solid var(--ctl);border-radius:14px;box-shadow:0 12px 30px rgba(0,0,0,.35);padding:.9rem 1rem 0;text-align:center}
 #fpanel[hidden],#fback[hidden]{display:none}
 .fsec{margin-bottom:.8rem}
+.fsec.shrow{display:flex;justify-content:center;align-items:center;gap:.6rem;margin-bottom:.4rem}.fsec.shrow h4{margin:0}
+.shseg{display:inline-flex;border:2px solid var(--line);border-radius:999px;overflow:hidden}
+.shseg button{border:0;background:var(--chipbg);color:var(--ink);font-weight:700;font-size:.8rem;line-height:1.25;padding:.1rem .85rem;cursor:pointer}
+.shseg button[data-v='0'][aria-pressed=true]{background:var(--ink);color:var(--card)}
+.shseg button[data-v='1'][aria-pressed=true]{background:#ffd23f;color:#6b4e00}
+.dc .pic{position:relative}
+.dc.shy .pic:after{content:'★';position:absolute;top:2px;left:5px;color:#e0b000;font-size:.9rem;line-height:1;text-shadow:0 1px 1px rgba(0,0,0,.35);pointer-events:none}
 .fsec h4{margin:0 0 .45rem;font-size:.72rem;letter-spacing:1.2px;text-transform:uppercase;color:var(--muted)}
 .fline{display:flex;flex-wrap:wrap;justify-content:center;gap:.4rem;margin-bottom:.4rem}
 .fline.t{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));justify-items:center;gap:.4rem}
@@ -1077,6 +1084,7 @@ header.top .brand h1.two .br{display:inline}
 /* the sort direction is a single small arrow button */
 #dexCtl .controls #ddir,#ddir,#pdir{min-width:42px;width:42px;flex:none;padding-left:0;padding-right:0;justify-content:center}
 @media(max-width:820px){#dexCtl .controls #ddir{display:none}}
+@media(min-width:521px) and (max-width:820px){#dexCtl .controls #dq{order:-2;flex:1 1 12rem;width:auto;min-width:0}#dexCtl .controls .fgrp{order:-1}}
 /* Dex tracker: running total, ball on each card, button beside Back */
 #ctbar{position:relative;display:flex;align-items:center;gap:8px;height:34px;box-sizing:border-box;margin:0 0 10px;padding:0 12px;border:1px solid var(--ctl);border-radius:12px;background:var(--card);font-size:.86rem;font-weight:700;overflow:hidden}
 #ctbar em{margin-left:auto;font-style:normal}
@@ -2061,7 +2069,9 @@ function evoWords(t){
   return t.split(' or ').map(one).join(' or ')}
 
 /* ---------- list page ---------- */
-const dxs={q:'',types:new Set(),m:new Set(),ev:new Set(),mv:new Set(),c:''};
+const dxs={q:'',types:new Set(),m:new Set(),ev:new Set(),mv:new Set(),c:'',sh:false};
+try{dxs.sh=localStorage.getItem('dexShiny')==='1'}catch(e){}
+function dxSaveSh(){try{localStorage.setItem('dexShiny',dxs.sh?'1':'0')}catch(e){}}
 const SF=[['dex','Dex number'],['name','Name'],['bst','Total (BST)'],['0','HP'],['1','Attack'],['2','Defense'],['3','Sp. Atk'],['4','Sp. Def'],['5','Speed']];
 $('dsort').innerHTML=SF.map(x=>`<option value="${x[0]}">Sort: ${x[1]}</option>`).join('');
 let ddesc=false;
@@ -2115,7 +2125,7 @@ const CARDS=DX.map((c,i)=>{if(ALTSEC.has(c.k))return null;const a=document.creat
   if(!c.mg){mark=document.createElement('button');mark.type='button';mark.className='ctm';mark.dataset.ct=c.k;mark.innerHTML=BALL;el.append(mark);el.classList.add('can')}
   const g=FG.find(a=>gBase(a)===c.k);
   return {c,i,el,mark,a,base:c,mem:g?[...new Set([c.k,...g.k])].map(k=>BYKEY[k]):[c],img:a.querySelector('img'),no:a.querySelector('.no'),b:a.querySelector('b'),ty:a.querySelector('.types'),sv:a.querySelector('.sv')}}).filter(Boolean);
-function cardShow(x,c){if(x.c===c)return;x.c=c;x.a.href='#dex/'+c.k;x.a.style.setProperty('--tint',TCOL[c.t[0]]);x.img.src=U(SPR[c.k][0])}
+function cardShow(x,c){if(x.c===c)return;x.c=c;x.a.href='#dex/'+c.k;x.a.style.setProperty('--tint',TCOL[c.t[0]]);x.img._sw='';x.sh=false;x.img.src=U(SPR[c.k][0])}
 const cardName=x=>(window.CARDN||{})[x.c.k]||(x.mem.length>1&&x.c===x.base?x.c.n.replace(/ \(.*\)$/,''):x.c.n);
 function dxRender(){
   const ts=dterms(),f=$('dsort').value;
@@ -2124,7 +2134,8 @@ function dxRender(){
     if(f==='dex')r=(a.c.no||1e9)-(b.c.no||1e9)||a.i-b.i;else if(f==='name')r=cardName(a).localeCompare(cardName(b))||a.i-b.i;else r=dval(a.c,f)-dval(b.c,f);
     if(f==='dex'||f==='name')return ddesc?-r:r;
     return (ddesc?-r:r)||(a.c.no||1e9)-(b.c.no||1e9)||a.i-b.i});
-  list.forEach(x=>{x.b.innerHTML=hl(cardName(x),ts);x.no.textContent=numOf(x.c);
+  list.forEach(x=>{if(!!x.sh!==dxs.sh){x.sh=dxs.sh;shinySet(x.img,SPR[x.c.k],0,dxs.sh);x.a.classList.toggle('shy',dxs.sh)}
+    x.b.innerHTML=hl(cardName(x),ts);x.no.textContent=numOf(x.c);
     x.ty.innerHTML=[...new Set(x.c.t)].map(t=>`<span class="tp"><span class="ty ty-${t}"></span>${hl(cap(t),ts)}</span>`).join('');
     if(f==='dex'||f==='name')x.sv.hidden=true;else{x.sv.hidden=false;x.sv.textContent=dval(x.c,f)}});
   $('dgrid').replaceChildren(...list.map(x=>x.el));
@@ -2165,7 +2176,7 @@ function buildDPanel(){
   const ms=METHODS.filter(m=>present.has(m)).map(m=>`<button type="button" class="chip${dxs.m.has(m)?' on':''}" data-m="${m}" data-df="m" data-v="${m}" aria-pressed="${dxs.m.has(m)}">${m}</button>`);
   const es=EVA.map((k,i)=>`<button type="button" class="fev${dxs.ev.has(i)?' on':''}" data-df="e" data-v="${i}" title="${EVN[i]}" aria-pressed="${dxs.ev.has(i)}">${k}</button>`);
   const cs=[['','All'],['miss','Missing'],['got','Caught']].map(([v,l])=>`<button type="button" class="fev${dxs.c===v?' on':''}" data-df="c" data-v="${v}" aria-pressed="${dxs.c===v}">${l}</button>`);
-  $('fpanel').innerHTML=`<div class="fsec"><h4>Caught</h4><div class="fline">${cs.join('')}</div><button type="button" class="fev ctclear" id="ctclear"${caught.size?'':' disabled'}>Clear all caught</button></div><div class="fsec"><h4>Type</h4>${lines(ts,6,'t')}</div><div class="fsec"><h4>Where it appears</h4>${lines(ms,4)}</div><div class="fsec"><h4>EV yield</h4>${lines(es,3,'e')}</div><div class="ffoot"><button type="button" class="fclr" id="fclr">Clear all</button><button type="button" class="fgo" id="fgo"></button></div>`;
+  $('fpanel').innerHTML=`<div class="fsec shrow"><h4>Sprites</h4><div class="shseg" role="group" aria-label="Sprite colours"><button type="button" data-df="s" data-v="0" aria-pressed="${!dxs.sh}">Normal</button><button type="button" data-df="s" data-v="1" aria-pressed="${dxs.sh}">★ Shiny</button></div></div><div class="fsec"><h4>Caught</h4><div class="fline">${cs.join('')}</div><button type="button" class="fev ctclear" id="ctclear"${caught.size?'':' disabled'}>Clear all caught</button></div><div class="fsec"><h4>Type</h4>${lines(ts,6,'t')}</div><div class="fsec"><h4>Where it appears</h4>${lines(ms,4)}</div><div class="fsec"><h4>EV yield</h4>${lines(es,3,'e')}</div><div class="ffoot"><button type="button" class="fclr" id="fclr">Clear all</button><button type="button" class="fgo" id="fgo"></button></div>`;
   /* phones: sort order and direction live here instead of the control row */
   $('fpanel').insertAdjacentHTML('afterbegin',`<div class="fsec fsort"><h4>Sort</h4><div><select id="psort" class="sel" aria-label="Sort by">${$('dsort').innerHTML}</select><button id="pdir" class="fbtn" type="button" aria-label="Reverse sort direction"></button></div></div>`);
   const pdir=()=>{$('pdir').innerHTML=$('ddir').innerHTML;$('pdir').setAttribute('aria-label',$('ddir').getAttribute('aria-label'))};
@@ -2174,10 +2185,10 @@ function buildDPanel(){
   $('pdir').onclick=ev=>{ev.stopPropagation();$('ddir').onclick();pdir()}}
 let dLast=0;
 function dxSync(n){dLast=n;
-  $('dtags').innerHTML=[...dxs.mv].map(v=>`<span class="tagc">Move: ${esc(v)}<button type="button" data-mv="${esc(v)}" aria-label="Remove ${esc(v)}">×</button></span>`).join('');const c=dxs.types.size+dxs.m.size+dxs.ev.size+(dxs.c?1:0);const b=$('dbadge');b.textContent=c;b.hidden=!c;
+  $('dtags').innerHTML=[...dxs.mv].map(v=>`<span class="tagc">Move: ${esc(v)}<button type="button" data-mv="${esc(v)}" aria-label="Remove ${esc(v)}">×</button></span>`).join('');const c=dxs.types.size+dxs.m.size+dxs.ev.size+(dxs.c?1:0)+(dxs.sh?1:0);const b=$('dbadge');b.textContent=c;b.hidden=!c;
   const g=$('fgo');if(g&&pmode==='dex')g.textContent=n?`Show ${n} Pokémon`:'No matches';padHdr()}
-function dxToggle(k,v){if(k==='c'){dxs.c=v;if(!$('fpanel').hidden)buildDPanel();return dxRender()}const s=k==='t'?dxs.types:k==='m'?dxs.m:dxs.ev;const val=k==='e'?+v:v;s.has(val)?s.delete(val):s.add(val);if(!$('fpanel').hidden)buildDPanel();dxRender()}
-function dxClear(){dxs.c='';dxs.types.clear();dxs.m.clear();dxs.ev.clear();dxs.mv.clear();if(!$('fpanel').hidden)buildDPanel();dxRender()}
+function dxToggle(k,v){if(k==='s'){dxs.sh=v==='1';dxSaveSh();if(!$('fpanel').hidden)buildDPanel();dxRender();return}if(k==='c'){dxs.c=v;if(!$('fpanel').hidden)buildDPanel();return dxRender()}const s=k==='t'?dxs.types:k==='m'?dxs.m:dxs.ev;const val=k==='e'?+v:v;s.has(val)?s.delete(val):s.add(val);if(!$('fpanel').hidden)buildDPanel();dxRender()}
+function dxClear(){dxs.c='';dxs.sh=false;dxSaveSh();dxs.types.clear();dxs.m.clear();dxs.ev.clear();dxs.mv.clear();if(!$('fpanel').hidden)buildDPanel();dxRender()}
 $('dbtn').onclick=()=>{if(!$('fpanel').hidden&&pmode==='dex')return closePanel();pmode='dex';openPanel()};
 
 /* ---------- entry page ---------- */
@@ -2191,13 +2202,13 @@ const E=$('dxentry');
 const genOn=()=>{const g=GEN[cur.k];return !!g&&g[0]===(FORMS[cur.k]?cur.form:-1)};
 function sprSet(){const k=cur.k,s=FORMS[k]?FORMS[k][cur.form][1]:SPR[k];if(cur.fem&&genOn()){const g=GEN[k];return [g[1],g[2]==null?s[1]:g[2],g[3]==null?s[2]:g[3]]}return s}
 const shCache=new Map();
-function shinySet(img,s,back,shiny){const idx=back?s[1]:s[0];if(!shiny){img.src=U(idx);return}
+function shinySet(img,s,back,shiny){const idx=back?s[1]:s[0];img._sw=shiny?idx+'_'+s[2]:'';if(!shiny){img.src=U(idx);return}
   const key=idx+'_'+s[2],hit=shCache.get(key);if(hit){img.src=hit;return}
   const im=new Image();im.onload=()=>{const cv=document.createElement('canvas');cv.width=im.width;cv.height=im.height;
     const cx=cv.getContext('2d');cx.drawImage(im,0,0);const d=cx.getImageData(0,0,cv.width,cv.height);
     const [n,sh]=PL[s[2]].split('|');const map=new Map();for(let k=1;k<16;k++)map.set(parseInt(n.substr(k*6,6),16),parseInt(sh.substr(k*6,6),16));
     const px=d.data;for(let p=0;p<px.length;p+=4){if(px[p+3]===0)continue;const m=map.get((px[p]<<16)|(px[p+1]<<8)|px[p+2]);if(m!==undefined){px[p]=m>>16;px[p+1]=(m>>8)&255;px[p+2]=m&255}}
-    cx.putImageData(d,0,0);const url=cv.toDataURL();shCache.set(key,url);img.src=url};
+    cx.putImageData(d,0,0);const url=cv.toDataURL();shCache.set(key,url);if(img._sw===key)img.src=url};
   im.src=U(idx)}
 function fillForm(){const c=BYKEY[cur.k],x=Object.assign({tx:c.tx,h:c.h,w:c.w,co:c.co},FORMS[cur.k]&&FORMS[cur.k][cur.form][2]);
   $('htxt').textContent=x.tx;$('hh').lastChild.textContent=hgtTxt(x.h);$('hw').lastChild.textContent=wgtTxt(x.w);if($('hc'))$('hc').lastChild.textContent=x.co;
@@ -2317,7 +2328,7 @@ function entryHtml(c){
   return `<div class="tbar"><button class="dback" id="dxback" type="button"><span>←</span> Back to Pokédex</button>${mark}</div>
  ${navHtml(c).top}
  <section class="card hero" id="hero" aria-label="${esc(c.n)} overview">
-  <div class="sprites"><button class="star" id="star" type="button" aria-pressed="false" aria-label="Show shiny sprites" title="Shiny">★</button>${GEN[c.k]?`<div class="gnd" id="gnd" role="group" aria-label="Sprite gender"><button class="gb" type="button" data-g="0" aria-pressed="true" aria-label="Male sprites" title="Male">♂</button><button class="gb" type="button" data-g="1" aria-pressed="false" aria-label="Female sprites" title="Female">♀</button></div>`:''}
+  <div class="sprites"><button class="star" id="star" type="button" aria-pressed="${cur.shiny}" aria-label="Show shiny sprites" title="Shiny">★</button>${GEN[c.k]?`<div class="gnd" id="gnd" role="group" aria-label="Sprite gender"><button class="gb" type="button" data-g="0" aria-pressed="true" aria-label="Male sprites" title="Male">♂</button><button class="gb" type="button" data-g="1" aria-pressed="false" aria-label="Female sprites" title="Female">♀</button></div>`:''}
    <div class="pair"><figure><img id="sf" alt="${esc(c.n)} front sprite" src="">Front</figure><figure><img id="sb" alt="${esc(c.n)} back sprite" src="">Back</figure></div>${forms}</div>
   <div><div class="dexno">${numOf(c)}</div><div class="dxname">${esc(c.n)}</div><div class="cat">${esc(c.cat)} Pokémon</div><div class="types" id="htypes"></div>
    <p class="txt" id="htxt">${esc(c.tx)}</p>
@@ -2333,7 +2344,7 @@ function entryHtml(c){
  <section class="card where"><h2>Where to find it</h2>${whereHtml(c)}</section>
  ${navHtml(c).bar}`}
 function redraw(){const c=curC();E.innerHTML=entryHtml(c);ctEntry();$('star').setAttribute('aria-pressed',cur.shiny);fillSprites();fillTypes();navSize()}
-function showEntryPage(k){const f=+RT.hash().split('/')[2]||0;cur={k,shiny:false,fem:false,form:FORMS[k]&&FORMS[k][f]?f:0,tab:'lv'};const c=curC();
+function showEntryPage(k){const f=+RT.hash().split('/')[2]||0;cur={k,shiny:dxs.sh,fem:false,form:FORMS[k]&&FORMS[k][f]?f:0,tab:'lv'};const c=curC();
   E.innerHTML=entryHtml(c);ctEntry();fillSprites();fillTypes();navSize();document.title=c.n+' – Pokémon '+HACKNAME+' Pokédex'}
 E.addEventListener('click',e=>{
   if(e.target.closest('#dxback')){RT.go('#dex');return}

@@ -99,9 +99,85 @@
   {
    "id": "peridot",
    "name": "Peridot Version"
+  },
+  {
+   "id": "https://pokemonlegacy.com/emerald-legacy",
+   "name": "Emerald Legacy"
+  },
+  {
+   "id": "https://ydarissep.github.io/Emerald-Azure-Pokedex",
+   "name": "Emerald Azure"
+  },
+  {
+   "id": "https://dex.radicalred.net",
+   "name": "Radical Red"
+  },
+  {
+   "id": "https://dex.emeraldimperium.net",
+   "name": "Emerald Imperium"
+  },
+  {
+   "id": "https://assassinsgreed.github.io/pokemon-amethyst-companion/#",
+   "name": "Amethyst"
+  },
+  {
+   "id": "https://ddaretrogamer.github.io/sword-and-shield-ultimate-plus-wiki",
+   "name": "Sword and Shield Ultimate Plus"
+  },
+  {
+   "id": "https://pokemonhns-development.github.io/pokehns-expansion-documentation/index.html",
+   "name": "Heart & Soul"
+  },
+  {
+   "id": "https://eemeliri.github.io/soulgold/pokedex",
+   "name": "SoulGold"
+  },
+  {
+   "id": "https://forwardfeed.github.io/ER-nextdex/static",
+   "name": "Elite Redux"
   }
  ],
  "entries": [
+  {
+   "date": "2026-12-28",
+   "hacks": [
+    "peridot",
+    "https://hoennslastwish.pages.dev",
+    "https://crystaldex.vercel.app",
+    "https://pokemonlegacy.com/emerald-legacy",
+    "https://ydarissep.github.io/Emerald-Azure-Pokedex",
+    "https://dex.radicalred.net",
+    "https://dex.emeraldimperium.net",
+    "modern-emerald",
+    "unbound",
+    "https://assassinsgreed.github.io/pokemon-amethyst-companion/#",
+    "https://ddaretrogamer.github.io/sword-and-shield-ultimate-plus-wiki",
+    "https://pokemonhns-development.github.io/pokehns-expansion-documentation/index.html",
+    "https://eemeliri.github.io/soulgold/pokedex",
+    "https://forwardfeed.github.io/ER-nextdex/static",
+    "extreme-yellow",
+    "journey",
+    "crystal-advance-redux",
+    "gold",
+    "lazarus",
+    "gen-3-evolved",
+    "mystic-crystal",
+    "aesthetic-red",
+    "silver-mirror",
+    "phoenix-red",
+    "brisk-emerald",
+    "riverteal",
+    "crystal-inheritance",
+    "elysium",
+    "crestfall",
+    "bills-secret-garden-dx",
+    "ceruleum",
+    "classic",
+    "rowe",
+    "emerald-adventure"
+   ],
+   "title": "added full dex shiny option (filters); fixed wrapping issues on tablet widths"
+  },
   {
    "date": "2026-12-28",
    "hacks": [
